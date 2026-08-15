@@ -1,0 +1,50 @@
+lint_demo/before_snapshot/api.py:11:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/api.py:13:89: E501 line too long (94 > 88 characters)
+lint_demo/before_snapshot/api.py:34:89: E501 line too long (90 > 88 characters)
+lint_demo/before_snapshot/api.py:43:1: E305 expected 2 blank lines after class or function definition, found 1
+lint_demo/before_snapshot/data_ingestion.py:14:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/data_ingestion.py:36:89: E501 line too long (90 > 88 characters)
+lint_demo/before_snapshot/data_ingestion.py:40:89: E501 line too long (104 > 88 characters)
+lint_demo/before_snapshot/data_ingestion.py:51:89: E501 line too long (92 > 88 characters)
+lint_demo/before_snapshot/data_ingestion.py:57:89: E501 line too long (110 > 88 characters)
+lint_demo/before_snapshot/exceptions.py:2:1: E302 expected 2 blank lines, found 0
+lint_demo/before_snapshot/exceptions.py:4:1: E302 expected 2 blank lines, found 0
+lint_demo/before_snapshot/exceptions.py:6:1: E302 expected 2 blank lines, found 0
+lint_demo/before_snapshot/exceptions.py:8:1: E302 expected 2 blank lines, found 0
+lint_demo/before_snapshot/exceptions.py:10:1: E302 expected 2 blank lines, found 0
+lint_demo/before_snapshot/features.py:8:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/features.py:13:89: E501 line too long (90 > 88 characters)
+lint_demo/before_snapshot/features.py:15:89: E501 line too long (93 > 88 characters)
+lint_demo/before_snapshot/features.py:17:89: E501 line too long (101 > 88 characters)
+lint_demo/before_snapshot/features.py:25:89: E501 line too long (97 > 88 characters)
+lint_demo/before_snapshot/features.py:27:89: E501 line too long (96 > 88 characters)
+lint_demo/before_snapshot/inference.py:13:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/logging_config.py:6:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/logging_config.py:17:45: E702 multiple statements on one line (semicolon)
+lint_demo/before_snapshot/logging_config.py:18:67: E702 multiple statements on one line (semicolon)
+lint_demo/before_snapshot/logging_config.py:18:89: E501 line too long (104 > 88 characters)
+lint_demo/before_snapshot/logging_config.py:19:38: E702 multiple statements on one line (semicolon)
+lint_demo/before_snapshot/modeling.py:15:89: E501 line too long (133 > 88 characters)
+lint_demo/before_snapshot/modeling.py:22:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/modeling.py:36:89: E501 line too long (141 > 88 characters)
+lint_demo/before_snapshot/modeling.py:37:89: E501 line too long (179 > 88 characters)
+lint_demo/before_snapshot/modeling.py:38:89: E501 line too long (104 > 88 characters)
+lint_demo/before_snapshot/modeling.py:43:89: E501 line too long (104 > 88 characters)
+lint_demo/before_snapshot/modeling.py:46:89: E501 line too long (90 > 88 characters)
+lint_demo/before_snapshot/modeling.py:48:31: E702 multiple statements on one line (semicolon)
+lint_demo/before_snapshot/modeling.py:49:89: E501 line too long (107 > 88 characters)
+lint_demo/before_snapshot/modeling.py:50:89: E501 line too long (95 > 88 characters)
+lint_demo/before_snapshot/modeling.py:52:89: E501 line too long (93 > 88 characters)
+lint_demo/before_snapshot/modeling.py:55:89: E501 line too long (104 > 88 characters)
+lint_demo/before_snapshot/modeling.py:63:89: E501 line too long (119 > 88 characters)
+lint_demo/before_snapshot/modeling.py:66:89: E501 line too long (187 > 88 characters)
+lint_demo/before_snapshot/modeling.py:75:42: E702 multiple statements on one line (semicolon)
+lint_demo/before_snapshot/modeling.py:75:89: E501 line too long (95 > 88 characters)
+lint_demo/before_snapshot/modeling.py:93:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/modeling.py:98:89: E501 line too long (93 > 88 characters)
+lint_demo/before_snapshot/modeling.py:100:1: E305 expected 2 blank lines after class or function definition, found 1
+lint_demo/before_snapshot/research_vs_production_baseline.py:13:1: E302 expected 2 blank lines, found 1
+lint_demo/before_snapshot/research_vs_production_baseline.py:21:89: E501 line too long (231 > 88 characters)
+lint_demo/before_snapshot/research_vs_production_baseline.py:22:89: E501 line too long (114 > 88 characters)
+lint_demo/before_snapshot/research_vs_production_baseline.py:26:89: E501 line too long (134 > 88 characters)
+lint_demo/before_snapshot/research_vs_production_baseline.py:28:1: E305 expected 2 blank lines after class or function definition, found 1

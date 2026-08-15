@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Valuation Worksheet | Group 103</title>
+<style>
+  :root{
+    --ink:#0f2733; --ink-soft:#5b7180; --line:#dde5ea;
+    --paper:#ffffff; --bg:#eef2f5; --accent:#0f766e; --accent-2:#0d9488;
+    --ok:#0f766e; --bad:#b3261e; --amber:#8a6d1f;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5; padding:28px 18px 60px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  /* ---- masthead ---- */
+  header{
+    border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:22px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap;
+  }
+  h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+  .sub{color:var(--ink-soft);font-size:.9rem;margin-top:3px}
+  .stamp{
+    border:1px solid var(--line); background:var(--paper); border-radius:var(--radius);
+    padding:8px 12px; font-size:.76rem; color:var(--ink-soft); text-align:right;
+  }
+  .stamp b{color:var(--ink);display:block;font-size:.82rem}
+
+  /* ---- layout ---- */
+  .grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+  .card-hd{
+    padding:11px 16px;border-bottom:1px solid var(--line);
+    font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .card-bd{padding:18px 16px}
+
+  fieldset{border:0;margin-bottom:20px}
+  fieldset:last-of-type{margin-bottom:6px}
+  legend{
+    font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent);padding-bottom:9px;
+  }
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  @media (max-width:640px){.row{grid-template-columns:repeat(2,1fr)}}
+  .f{display:flex;flex-direction:column;gap:5px}
+  label{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  input,select{
+    font:inherit;font-size:.92rem;padding:8px 10px;border:1px solid var(--line);
+    border-radius:7px;background:#fbfdfe;color:var(--ink);width:100%;
+  }
+  input:focus,select:focus{
+    outline:0;border-color:var(--accent-2);background:#fff;
+    box-shadow:0 0 0 3px rgba(13,148,136,.13);
+  }
+  .hint{font-size:.7rem;color:var(--ink-soft)}
+
+  button{
+    width:100%;font:inherit;font-weight:600;font-size:.95rem;color:#fff;
+    background:var(--accent);border:0;border-radius:7px;padding:11px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  button:hover{background:var(--accent-2)}
+  button:disabled{background:#93a7b0;cursor:not-allowed}
+  .spin{
+    width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
+    border-radius:50%;animation:sp .7s linear infinite;display:none;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* ---- result panel ---- */
+  .panel{position:sticky;top:22px}
+  .figure{
+    text-align:center;padding:24px 16px;border-bottom:1px dashed var(--line);
+  }
+  .figure .lbl{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+  .figure .val{font-size:2.15rem;font-weight:700;margin-top:6px;letter-spacing:-.03em}
+  .figure .val.idle{color:#a9bcc6;font-size:1.5rem}
+  .figure .val.ok{color:var(--ok)}
+  .figure .val.bad{color:var(--bad);font-size:1.02rem;line-height:1.4}
+  .meta{padding:14px 16px;font-size:.79rem}
+  .meta div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--line)}
+  .meta div:last-child{border:0}
+  .meta span:first-child{color:var(--ink-soft)}
+  .meta span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+  .note{
+    padding:12px 16px;font-size:.73rem;color:var(--ink-soft);
+    background:#f6fafa;border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);
+  }
+  footer{
+    margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:.76rem;color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap;
+  }
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Property Valuation Worksheet</h1>
+      <div class="sub">House price prediction service &mdash; King County, WA</div>
+    </div>
+    <div class="stamp">
+      <b>Group 103 &middot; Assignment II</b>
+      AIMLCZG546 Software Engineering for ML
+    </div>
+  </header>
+
+  <form id="vform">
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-hd">Subject property details</div>
+      <div class="card-bd">
+
+        <fieldset>
+          <legend>Accommodation</legend>
+          <div class="row">
+            <div class="f"><label>Bedrooms</label>
+              <input type="number" name="bedrooms" value="3" min="0" max="20" step="1" required></div>
+            <div class="f"><label>Bathrooms</label>
+              <input type="number" name="bathrooms" value="2" min="0" max="20" step="0.25" required></div>
+            <div class="f"><label>Floors</label>
+              <input type="number" name="floors" value="1" min="1" max="10" step="0.5" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Area (square feet)</legend>
+          <div class="row">
+            <div class="f"><label>Living</label>
+              <input type="number" name="sqft_living" value="1930" min="1" max="50000" required></div>
+            <div class="f"><label>Lot</label>
+              <input type="number" name="sqft_lot" value="11947" min="1" max="2000000" required></div>
+            <div class="f"><label>Above ground</label>
+              <input type="number" name="sqft_above" value="1930" min="0" max="50000" required></div>
+            <div class="f"><label>Basement</label>
+              <input type="number" name="sqft_basement" value="0" min="0" max="20000" required></div>
+            <div class="f"><label>Year built</label>
+              <input type="number" name="yr_built" value="1966" min="1850" max="2025" required></div>
+            <div class="f"><label>Year renovated</label>
+              <input type="number" name="yr_renovated" value="0" min="0" max="2025" required>
+              <span class="hint">0 if never renovated</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condition &amp; outlook</legend>
+          <div class="row">
+            <div class="f"><label>Condition (1&ndash;5)</label>
+              <select name="condition">
+                <option value="1">1 &mdash; Poor</option><option value="2">2 &mdash; Fair</option>
+                <option value="3">3 &mdash; Average</option><option value="4" selected>4 &mdash; Good</option>
+                <option value="5">5 &mdash; Excellent</option>
+              </select></div>
+            <div class="f"><label>View (0&ndash;4)</label>
+              <select name="view">
+                <option value="0" selected>0 &mdash; None</option><option value="1">1</option>
+                <option value="2">2</option><option value="3">3</option><option value="4">4 &mdash; Outstanding</option>
+              </select></div>
+            <div class="f"><label>Waterfront</label>
+              <select name="waterfront">
+                <option value="0" selected>No</option><option value="1">Yes</option>
+              </select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Location</legend>
+          <div class="row">
+            <div class="f"><label>City</label>
+              <select name="city">
+                {% for c in cities %}<option value="{{c}}" {% if c=='Kent' %}selected{% endif %}>{{c}}</option>{% endfor %}
+              </select></div>
+            <div class="f"><label>State &amp; ZIP</label>
+              <select name="statezip">
+                {% for z in statezips %}<option value="{{z}}" {% if z=='WA 98042' %}selected{% endif %}>{{z}}</option>{% endfor %}
+              </select></div>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="go">
+          <span class="spin" id="spin"></span><span id="gotxt">Calculate valuation</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <div class="card-hd">Valuation</div>
+        <div class="figure">
+          <div class="lbl">Estimated market value</div>
+          <div class="val idle" id="val">Awaiting input</div>
+        </div>
+        <div class="meta">
+          <div><span>Status</span><span id="m-status">&mdash;</span></div>
+          <div><span>Model</span><span id="m-model">RandomForest</span></div>
+          <div><span>Response time</span><span id="m-time">&mdash;</span></div>
+          <div><span>Currency</span><span id="m-ccy">USD</span></div>
+        </div>
+        <div class="note">
+          Point estimate from a regression model trained on historic King County
+          sales. Indicative only &mdash; not a certified appraisal.
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </form>
+
+  <footer>
+    <span>Flask UI + JSON API</span>
+    <a href="/health">GET /health</a>
+    <a href="/?json=1">Service card (JSON)</a>
+    <span>FastAPI service runs separately on port 8000 (/docs)</span>
+  </footer>
+</div>
+
+<script>
+const form = document.getElementById('vform');
+const val = document.getElementById('val');
+const btn = document.getElementById('go');
+const spin = document.getElementById('spin');
+const gotxt = document.getElementById('gotxt');
+
+const money = n => '$' + Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // Numeric fields are sent as numbers; the two location fields stay strings.
+  const payload = {};
+  new FormData(form).forEach((v, k) => {
+    payload[k] = (k === 'city' || k === 'statezip') ? v : Number(v);
+  });
+
+  btn.disabled = true; spin.style.display = 'block'; gotxt.textContent = 'Calculating';
+  const started = performance.now();
+
+  try {
+    const res = await fetch('/predict', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    const ms = Math.round(performance.now() - started);
+    document.getElementById('m-time').textContent = ms + ' ms';
+
+    if (res.ok) {
+      val.className = 'val ok';
+      val.textContent = money(data.predicted_price);
+      document.getElementById('m-status').textContent = res.status + ' OK';
+      document.getElementById('m-ccy').textContent = data.currency || 'USD';
+    } else {
+      val.className = 'val bad';
+      val.textContent = data.error || 'Request rejected';
+      document.getElementById('m-status').textContent = res.status + ' Rejected';
+    }
+  } catch (err) {
+    val.className = 'val bad';
+    val.textContent = 'Could not reach the prediction service.';
+    document.getElementById('m-status').textContent = 'Network error';
+  } finally {
+    btn.disabled = false; spin.style.display = 'none';
+    gotxt.textContent = 'Calculate valuation';
+  }
+});
+</script>
+</body>
+</html>
